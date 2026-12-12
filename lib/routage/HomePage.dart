@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/movies.dart';
 import '../models/user.dart';
-import 'login.dart';
-import 'movieDetailPage.dart';
-import 'profilePage.dart';
-import 'todoPage.dart';
+import '../views/MovieDetailPage.dart';
+import 'appRoute.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -14,7 +12,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  bool _isAuthenticated = false;
   User? _currentUser;
   String _searchQuery = '';
 
@@ -24,7 +21,8 @@ class _HomePageState extends State<HomePage> {
       id: '1',
       title: 'Le Roi Lion',
       year: 1994,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsdY5.jpg',
+      rating: 8.5,
+      imageUrl: 'assets/images/movie1.jpeg',
       description: 'Le jeune lion Simba doit surmonter la tragédie pour revendiquer sa place légitime de roi de la savane.',
       category: 'Classique',
     ),
@@ -32,7 +30,8 @@ class _HomePageState extends State<HomePage> {
       id: '2',
       title: 'La Reine des Neiges',
       year: 2013,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/kgwjIb2wWv7KyPh35gHJ6v1hN2z.jpg',
+      rating: 7.3,
+      imageUrl: 'assets/images/movie2.jpeg',
       description: 'Anna se lance dans un voyage épique pour retrouver sa sœur Elsa dont les pouvoirs ont plongé le royaume dans un hiver éternel.',
       category: 'Animation',
     ),
@@ -40,7 +39,8 @@ class _HomePageState extends State<HomePage> {
       id: '3',
       title: 'Encanto',
       year: 2021,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/4j0PFiWKLVisual1.jpg',
+      rating: 7.6,
+      imageUrl: 'assets/images/movie3.jpeg',
       description: 'Une jeune Colombienne doit faire face au fait d\'être la seule membre de sa famille sans pouvoirs magiques.',
       category: 'Animation',
     ),
@@ -48,7 +48,8 @@ class _HomePageState extends State<HomePage> {
       id: '4',
       title: 'Vaiana',
       year: 2016,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/v9Q6S3B1a65xL8F83wZz8E1e.jpg',
+      rating: 7.6,
+      imageUrl: 'https://image.tmdb.org/t/p/w500/vZ2fR6Cdrj1bW9L6Yw1B9G8z6b.jpg',
       description: 'Une jeune fille téméraire s\'embarque dans une mission audacieuse pour sauver son peuple avec l\'aide du demi-dieu Maui.',
       category: 'Aventure',
     ),
@@ -56,7 +57,8 @@ class _HomePageState extends State<HomePage> {
       id: '5',
       title: 'Aladdin',
       year: 1992,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/eHoY98b1c1e13.jpg',
+      rating: 8.0,
+      imageUrl: 'assets/images/movie5.jpeg',
       description: 'Un gamin des rues trouve une lampe magique contenant un Génie qui peut exaucer trois vœux.',
       category: 'Classique',
     ),
@@ -64,7 +66,8 @@ class _HomePageState extends State<HomePage> {
       id: '6',
       title: 'Zootopie',
       year: 2016,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/s2bT29wK9.jpg',
+      rating: 8.0,
+      imageUrl: 'assets/images/movie6.jpeg',
       description: 'Dans une ville peuplée d\'animaux, un lapin policier et un renard escroc doivent résoudre une conspiration.',
       category: 'Animation',
     ),
@@ -72,7 +75,8 @@ class _HomePageState extends State<HomePage> {
       id: '7',
       title: 'Coco',
       year: 2017,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/gGEsB9gK3.jpg',
+      rating: 8.4,
+      imageUrl: 'assets/images/movie7.jpeg',
       description: 'Le jeune Miguel entre dans le Pays des Morts pour découvrir l\'histoire secrète de sa famille.',
       category: 'Pixar',
     ),
@@ -80,42 +84,116 @@ class _HomePageState extends State<HomePage> {
       id: '8',
       title: 'Raiponce',
       year: 2010,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/m2202.jpg',
+      rating: 7.7,
+      imageUrl: 'assets/images/movie8.jpeg',
       description: 'La princesse Raiponce aux cheveux magiques s\'échappe de sa tour avec un bandit recherché.',
       category: 'Animation',
     ),
   ];
 
-  Future<void> _goToLogin() async {
-    final result = await Navigator.push<User>(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginPage()),
-    );
-
-    if (result != null) {
-      setState(() {
-        _currentUser = result;
-        _isAuthenticated = true;
-      });
-    }
-  }
-
   void _logout() {
-    setState(() {
-      _currentUser = null;
-      _isAuthenticated = false;
-    });
+    Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (route) => false);
   }
 
   void _openMovieDetail(Movie movie) {
-    Navigator.push(
+    Navigator.pushNamed(
       context,
-      MaterialPageRoute(builder: (context) => MovieDetailPage(movie: movie)),
+      AppRoutes.movieDetail,
+      arguments: movie,
+    );
+  }
+
+  Widget _buildMovieImage(String imageUrl, {double width = 80, double height = 115, required String title}) {
+    if (imageUrl.startsWith('assets/') || imageUrl.startsWith('lib/assets/')) {
+      return Image.asset(
+        imageUrl,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          final altExtension = imageUrl.endsWith('.jpg')
+              ? imageUrl.replaceAll('.jpg', '.jpeg')
+              : imageUrl.endsWith('.jpeg')
+                  ? imageUrl.replaceAll('.jpeg', '.jpg')
+                  : imageUrl;
+          return Image.asset(
+            altExtension,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              return _buildFallbackPoster(title);
+            },
+          );
+        },
+      );
+    } else if (imageUrl.isNotEmpty) {
+      return Image.network(
+        imageUrl,
+        fit: BoxFit.cover,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return Container(
+            color: const Color(0xFF1E2638),
+            child: const Center(
+              child: SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Color(0xFF0063E5),
+                ),
+              ),
+            ),
+          );
+        },
+        errorBuilder: (context, error, stackTrace) {
+          return _buildFallbackPoster(title);
+        },
+      );
+    }
+    return _buildFallbackPoster(title);
+  }
+
+  Widget _buildFallbackPoster(String title) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF0063E5), Color(0xFF040714)],
+        ),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.movie_creation, color: Colors.white, size: 28),
+          const SizedBox(height: 4),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 9,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final userArgs = ModalRoute.of(context)?.settings.arguments as User?;
+    final currentUser = _currentUser ?? userArgs ?? User(
+      id: '1',
+      firstName: 'Utilisateur',
+      lastName: 'Disney',
+      email: 'user@disney.com',
+      password: '',
+      createdAt: DateTime.now(),
+    );
+
     List<Movie> filtered = _movies.where((m) {
       return m.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           m.description.toLowerCase().contains(_searchQuery.toLowerCase());
@@ -143,32 +221,22 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: const Color(0xFF040714),
         foregroundColor: Colors.white,
         actions: [
-          if (!_isAuthenticated)
-            IconButton(
-              icon: const Icon(Icons.login, color: Color(0xFF0063E5)),
-              onPressed: _goToLogin,
-              tooltip: 'Se connecter',
-            )
-          else
-            GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => ProfilePage(user: _currentUser!)),
-                );
-              },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
-                child: CircleAvatar(
-                  radius: 16,
-                  backgroundColor: const Color(0xFF0063E5),
-                  child: Text(
-                    _currentUser!.getInitials(),
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
-                  ),
+          GestureDetector(
+            onTap: () {
+              Navigator.pushNamed(context, AppRoutes.profile, arguments: currentUser);
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(right: 16.0),
+              child: CircleAvatar(
+                radius: 16,
+                backgroundColor: const Color(0xFF0063E5),
+                child: Text(
+                  currentUser.getInitials(),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
                 ),
               ),
             ),
+          ),
         ],
       ),
       backgroundColor: const Color(0xFF141923),
@@ -177,99 +245,54 @@ class _HomePageState extends State<HomePage> {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            if (!_isAuthenticated) ...[
-              const DrawerHeader(
-                decoration: BoxDecoration(color: Color(0xFF040714)),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.movie_filter, size: 50, color: Color(0xFF0063E5)),
-                    SizedBox(height: 8),
-                    Text(
-                      'TMDB Disney App',
-                      style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
-                    ),
-                  ],
+            UserAccountsDrawerHeader(
+              decoration: const BoxDecoration(color: Color(0xFF040714)),
+              accountName: Text(
+                currentUser.fullName,
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              accountEmail: Text(currentUser.email),
+              currentAccountPicture: CircleAvatar(
+                backgroundColor: const Color(0xFF0063E5),
+                child: Text(
+                  currentUser.getInitials(),
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
                 ),
               ),
-              ListTile(
-                leading: const Icon(Icons.movie, color: Color(0xFF0063E5)),
-                title: const Text('Catalogue Films', style: TextStyle(color: Colors.white)),
-                onTap: () => Navigator.pop(context),
-              ),
-              ListTile(
-                leading: const Icon(Icons.check_circle_outline, color: Colors.amber),
-                title: const Text('To-Do List (Tâches)', style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(context);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const TodoPage()),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.login, color: Color(0xFF0063E5)),
-                title: const Text('Se connecter', style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(context);
-                  _goToLogin();
-                },
-              ),
-            ] else ...[
-              UserAccountsDrawerHeader(
-                decoration: const BoxDecoration(color: Color(0xFF040714)),
-                accountName: Text(
-                  _currentUser!.fullName,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                ),
-                accountEmail: Text(_currentUser!.email),
-                currentAccountPicture: CircleAvatar(
-                  backgroundColor: const Color(0xFF0063E5),
-                  child: Text(
-                    _currentUser!.getInitials(),
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
-                  ),
-                ),
-              ),
-              ListTile(
-                leading: const Icon(Icons.movie, color: Color(0xFF0063E5)),
-                title: const Text('Catalogue Films', style: TextStyle(color: Colors.white)),
-                onTap: () => Navigator.pop(context),
-              ),
-              ListTile(
-                leading: const Icon(Icons.check_circle_outline, color: Colors.amber),
-                title: const Text('To-Do List (Tâches)', style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(context);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const TodoPage()),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.person, color: Colors.amber),
-                title: const Text('Mon Profil', style: TextStyle(color: Colors.white)),
-                subtitle: Text('Inscrit le ${_currentUser!.formattedCreatedAt}', style: const TextStyle(color: Colors.grey, fontSize: 11)),
-                onTap: () {
-                  Navigator.pop(context);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => ProfilePage(user: _currentUser!)),
-                  );
-                },
-              ),
-              const Divider(color: Colors.white12),
-              ListTile(
-                leading: const Icon(Icons.logout, color: Colors.redAccent),
-                title: const Text('Déconnexion', style: TextStyle(color: Colors.redAccent)),
-                onTap: () {
-                  Navigator.pop(context);
-                  _logout();
-                },
-              ),
-            ],
+            ),
+            ListTile(
+              leading: const Icon(Icons.home, color: Color(0xFF0063E5)),
+              title: const Text('Accueil', style: TextStyle(color: Colors.white)),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.check_circle_outline, color: Colors.amber),
+              title: const Text('To-Do List (Tâches)', style: TextStyle(color: Colors.white)),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.todo);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.person, color: Colors.amber),
+              title: const Text('Mon Profil', style: TextStyle(color: Colors.white)),
+              subtitle: Text('Inscrit le ${currentUser.formattedCreatedAt}', style: const TextStyle(color: Colors.grey, fontSize: 11)),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.profile, arguments: currentUser);
+              },
+            ),
+            const Divider(color: Colors.white12),
+            ListTile(
+              leading: const Icon(Icons.logout, color: Colors.redAccent),
+              title: const Text('Déconnexion', style: TextStyle(color: Colors.redAccent)),
+              onTap: () {
+                Navigator.pop(context);
+                _logout();
+              },
+            ),
           ],
         ),
       ),
@@ -433,23 +456,7 @@ class _HomePageState extends State<HomePage> {
                                 width: 80,
                                 height: 115,
                                 color: const Color(0xFF040714),
-                                child: movie.imageUrl.isNotEmpty
-                                    ? Image.network(
-                                  movie.imageUrl,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return const Icon(
-                                      Icons.movie_creation,
-                                      color: Colors.white30,
-                                      size: 40,
-                                    );
-                                  },
-                                )
-                                    : const Icon(
-                                  Icons.movie_creation,
-                                  color: Colors.white30,
-                                  size: 40,
-                                ),
+                                child: _buildMovieImage(movie.imageUrl, width: 80, height: 115, title: movie.title),
                               ),
                             ),
                             const SizedBox(width: 12),
