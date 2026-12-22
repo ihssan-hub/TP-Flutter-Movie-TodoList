@@ -34,9 +34,9 @@ Application Flutter de gestion de films Disney avec authentification, To-Do List
 | <img src="./lib/Screenshots/Acceuil.png" width="260" alt="Page d'accueil"> | <img src="./lib/Screenshots/Menu.png" width="260" alt="Menu latéral"> |
 
 ### 🎬 Détails Films & 📝 Gestion des Tâches
-| Détail d'un Film | Ajout d'une Tâche (To-Do) |
-|:---:|:---:|
-| <img src="./lib/Screenshots/DetailsFilm.png" width="260" alt="Détail d'un film"> | <img src="./lib/Screenshots/ajoutTache.png" width="260" alt="Ajout d'une tâche"> |
+| Détail d'un Film | Ajout d'une Tâche | Test Liste des Tâches |
+|:---:|:---:|:---:|
+| <img src="./lib/Screenshots/DetailsFilm.png" width="260" alt="Détail d'un film"> | <img src="./lib/Screenshots/ajoutTache.png" width="260" alt="Ajout d'une tâche"> | <img src="./lib/Screenshots/testeTache.PNG" width="260" alt="Test liste des tâches"> |
 
 ---
 
