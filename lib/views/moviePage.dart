@@ -178,12 +178,6 @@ class _MoviesPageState extends State<MoviesPage> {
       descController.dispose();
     });
   }
-    ).then((_) {
-      titleController.dispose();
-      yearController.dispose();
-      descController.dispose();
-    });
-  }
 
   Widget _buildMovieImage(String imageUrl, {double width = 70, double height = 100, required String title}) {
     if (imageUrl.startsWith('assets/') || imageUrl.startsWith('lib/assets/')) {
