@@ -54,10 +54,10 @@ Application Flutter de gestion de films Disney avec authentification, To-Do List
 
 ```bash
 # 1. Cloner le projet
-git clone https://github.com/TON-USERNAME/tpmovies.git
+git clone https://github.com/ihssan-hub/TP-Flutter-Movie-TodoList.git
 
 # 2. Accéder au dossier du projet
-cd tpmovies
+cd TP-Flutter-Movie-TodoList
 
 # 3. Installer les dépendances
 flutter pub get
