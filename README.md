@@ -23,20 +23,20 @@ Application Flutter de gestion de films Disney avec authentification, To-Do List
 
 ## 📸 Captures d'écran
 
-### 🔐 Authentification & Inscription
+### 🔐 Authentification & Profil
 | Connexion | Formulaire Rempli | Profil Utilisateur |
 |:---:|:---:|:---:|
 | <img src="./lib/Screenshots/login.png" width="260" alt="Page de connexion"> | <img src="./lib/Screenshots/loginTest.png" width="260" alt="Validation connexion"> | <img src="./lib/Screenshots/profil.png" width="260" alt="Profil utilisateur"> |
 
 ### 🏠 Navigation & Interface
-| Page d'accueil | Menu Latéral (Drawer) |
+| Page d'Accueil | Menu Latéral (Drawer) |
 |:---:|:---:|
 | <img src="./lib/Screenshots/Acceuil.png" width="260" alt="Page d'accueil"> | <img src="./lib/Screenshots/Menu.png" width="260" alt="Menu latéral"> |
 
-### 🎬 Films & 📝 Tâches
-| Détail d'un film | Ajout de Tâche |
+### 🎬 Détails Films & 📝 Gestion des Tâches
+| Détail d'un Film | Ajout d'une Tâche (To-Do) |
 |:---:|:---:|
-| <img src="./lib/Screenshots/DetailsFilm.png" width="260" alt="Détail film"> | <img src="./lib/Screenshots/ajoutTache.png" width="260" alt="Ajout de tâche"> |
+| <img src="./lib/Screenshots/DetailsFilm.png" width="260" alt="Détail d'un film"> | <img src="./lib/Screenshots/ajoutTache.png" width="260" alt="Ajout d'une tâche"> |
 
 ---
 
