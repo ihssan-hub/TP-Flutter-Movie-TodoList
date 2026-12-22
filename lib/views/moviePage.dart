@@ -10,80 +10,100 @@ class MoviesPage extends StatefulWidget {
 }
 
 class _MoviesPageState extends State<MoviesPage> {
-  final List<Movie> _movies = [
-    Movie(
-      id: '1',
-      title: 'Le Roi Lion',
-      year: 1994,
-      rating: 8.5,
-      imageUrl: 'assets/images/movie1.jpeg',
-      description: 'Le jeune lion Simba doit surmonter la tragédie pour revendiquer sa place légitime de roi de la savane.',
-      category: 'Disney Classique',
-    ),
-    Movie(
-      id: '2',
-      title: 'La Reine des Neiges',
-      year: 2013,
-      rating: 7.3,
-      imageUrl: 'assets/images/movie2.jpeg',
-      description: 'Anna se lance dans un voyage épique avec un montagnard pour retrouver sa sœur Elsa dont les pouvoirs ont plongé le royaume dans un hiver éternel.',
-      category: 'Disney Animation',
-    ),
-    Movie(
-      id: '3',
-      title: 'Encanto, la fantastique famille Madrigal',
-      year: 2021,
-      rating: 7.6,
-      imageUrl: 'assets/images/movie3.jpeg',
-      description: 'Une jeune Colombienne doit faire face au fait d\'être la seule membre de sa famille à ne pas posséder de pouvoirs magiques.',
-      category: 'Disney Animation',
-    ),
-    Movie(
-      id: '4',
-      title: 'Vaiana, la légende du bout du monde',
-      year: 2016,
-      rating: 7.6,
-      imageUrl: 'https://image.tmdb.org/t/p/w500/vZ2fR6Cdrj1bW9L6Yw1B9G8z6b.jpg',
-      description: 'Une jeune fille téméraire s\'embarque dans une mission audacieuse pour sauver son peuple avec l\'aide du demi-dieu Maui.',
-      category: 'Disney Animation',
-    ),
-    Movie(
-      id: '5',
-      title: 'Aladdin',
-      year: 1992,
-      rating: 8.0,
-      imageUrl: 'assets/images/movie5.jpeg',
-      description: 'Un gamin des rues trouve une lampe magique contenant un Génie qui peut exaucer trois vœux.',
-      category: 'Disney Classique',
-    ),
-    Movie(
-      id: '6',
-      title: 'Zootopie',
-      year: 2016,
-      rating: 8.0,
-      imageUrl: 'assets/images/movie6.jpeg',
-      description: 'Dans une ville peuplée d\'animaux, un lapin policier et un renard escroc doivent résoudre une conspiration.',
-      category: 'Disney Animation',
-    ),
-    Movie(
-      id: '7',
-      title: 'Coco',
-      year: 2017,
-      rating: 8.4,
-      imageUrl: 'assets/images/movie7.jpeg',
-      description: 'Le jeune Miguel entre dans le Pays des Morts pour découvrir l\'histoire secrète de sa famille.',
-      category: 'Disney Pixar',
-    ),
-    Movie(
-      id: '8',
-      title: 'Raiponce',
-      year: 2010,
-      rating: 7.7,
-      imageUrl: 'assets/images/movie8.jpeg',
-      description: 'La princesse Raiponce aux cheveux magiques s\'échappe de sa tour avec un bandit recherché.',
-      category: 'Disney Animation',
-    ),
+  final List<Map<String, String>> _movieData = [
+    {
+      'id': '1',
+      'title': 'Le Roi Lion',
+      'year': '1994',
+      'rating': '8.5',
+      'local': 'assets/images/movie1.jpeg',
+      'tmdb': 'https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsdY5.jpg',
+      'desc': 'Le jeune lion Simba doit surmonter la tragédie pour revendiquer sa place légitime de roi de la savane.',
+      'cat': 'Disney Classique',
+    },
+    {
+      'id': '2',
+      'title': 'La Reine des Neiges',
+      'year': '2013',
+      'rating': '7.3',
+      'local': 'assets/images/movie2.jpeg',
+      'tmdb': 'https://image.tmdb.org/t/p/w500/kgwjIb2wWv7KyPh35gHJ6v1hN2z.jpg',
+      'desc': 'Anna se lance dans un voyage épique avec un montagnard pour retrouver sa sœur Elsa dont les pouvoirs ont plongé le royaume dans un hiver éternel.',
+      'cat': 'Disney Animation',
+    },
+    {
+      'id': '3',
+      'title': 'Encanto, la fantastique famille Madrigal',
+      'year': '2021',
+      'rating': '7.6',
+      'local': 'assets/images/movie3.jpeg',
+      'tmdb': 'https://image.tmdb.org/t/p/w500/4j0PFiWKL2nhUdEGBjCwBDQdYJX.jpg',
+      'desc': 'Une jeune Colombienne doit faire face au fait d\'être la seule membre de sa famille à ne pas posséder de pouvoirs magiques.',
+      'cat': 'Disney Animation',
+    },
+    {
+      'id': '4',
+      'title': 'Vaiana, la légende du bout du monde',
+      'year': '2016',
+      'rating': '7.6',
+      'local': 'assets/images/movie3.jpeg',
+      'tmdb': 'https://image.tmdb.org/t/p/w500/vZ2fR6Cdrj1bW9L6Yw1B9G8z6b.jpg',
+      'desc': 'Une jeune fille téméraire s\'embarque dans une mission audacieuse pour sauver son peuple avec l\'aide du demi-dieu Maui.',
+      'cat': 'Disney Animation',
+    },
+    {
+      'id': '5',
+      'title': 'Aladdin',
+      'year': '1992',
+      'rating': '8.0',
+      'local': 'assets/images/movie5.jpeg',
+      'tmdb': 'https://image.tmdb.org/t/p/w500/eSY24VAMFiwN3292ToCrTOpIWyL.jpg',
+      'desc': 'Un gamin des rues trouve une lampe magique contenant un Génie qui peut exaucer trois vœux.',
+      'cat': 'Disney Classique',
+    },
+    {
+      'id': '6',
+      'title': 'Zootopie',
+      'year': '2016',
+      'rating': '8.0',
+      'local': 'assets/images/movie6.jpeg',
+      'tmdb': 'https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPjE2wTio.jpg',
+      'desc': 'Dans une ville peuplée d\'animaux, un lapin policier et un renard escroc doivent résoudre une conspiration.',
+      'cat': 'Disney Animation',
+    },
+    {
+      'id': '7',
+      'title': 'Coco',
+      'year': '2017',
+      'rating': '8.4',
+      'local': 'assets/images/movie7.jpeg',
+      'tmdb': 'https://image.tmdb.org/t/p/w500/gGEsB9gK32D2yT6n8OtGl22iY2.jpg',
+      'desc': 'Le jeune Miguel entre dans le Pays des Morts pour découvrir l\'histoire secrète de sa famille.',
+      'cat': 'Disney Pixar',
+    },
+    {
+      'id': '8',
+      'title': 'Raiponce',
+      'year': '2010',
+      'rating': '7.7',
+      'local': 'assets/images/movie8.jpeg',
+      'tmdb': 'https://image.tmdb.org/t/p/w500/n3F4m45M8oJ9F45N62u8Q9kY7x.jpg',
+      'desc': 'La princesse Raiponce aux cheveux magiques s\'échappe de sa tour avec un bandit recherché.',
+      'cat': 'Disney Animation',
+    },
   ];
+
+  late final List<Movie> _movies = _movieData.map((d) {
+    return Movie(
+      id: d['id']!,
+      title: d['title']!,
+      year: int.parse(d['year']!),
+      rating: double.parse(d['rating']!),
+      imageUrl: d['local']!,
+      description: d['desc']!,
+      category: d['cat']!,
+    );
+  }).toList();
 
   int _selectedFilterIndex = 0; // 0: Tous, 1: À voir, 2: Vu
 
@@ -179,33 +199,18 @@ class _MoviesPageState extends State<MoviesPage> {
     });
   }
 
-  Widget _buildMovieImage(String imageUrl, {double width = 70, double height = 100, required String title}) {
-    if (imageUrl.startsWith('assets/') || imageUrl.startsWith('lib/assets/')) {
-      return Image.asset(
-        imageUrl,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          final altPath = imageUrl.endsWith('.jpg')
-              ? imageUrl.replaceAll('.jpg', '.jpeg')
-              : imageUrl.endsWith('.jpeg')
-                  ? imageUrl.replaceAll('.jpeg', '.jpg')
-                  : imageUrl;
-          return Image.asset(
-            altPath,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) {
-              return _buildFallbackPoster(title);
-            },
-          );
-        },
-      );
-    } else if (imageUrl.isNotEmpty) {
+  Widget _buildMovieImage(String imageUrl, {double width = 70, double height = 100, required String title, String tmdbUrl = ''}) {
+    Widget buildNetwork(String url) {
       return Image.network(
-        imageUrl,
+        url,
+        width: width,
+        height: height,
         fit: BoxFit.cover,
         loadingBuilder: (context, child, loadingProgress) {
           if (loadingProgress == null) return child;
           return Container(
+            width: width,
+            height: height,
             color: const Color(0xFF1E2638),
             child: const Center(
               child: SizedBox(
@@ -219,16 +224,49 @@ class _MoviesPageState extends State<MoviesPage> {
             ),
           );
         },
-        errorBuilder: (context, error, stackTrace) {
-          return _buildFallbackPoster(title);
-        },
+        errorBuilder: (context, error, stackTrace) => _buildFallbackPoster(title, width: width, height: height),
       );
     }
-    return _buildFallbackPoster(title);
+
+    if (imageUrl.startsWith('assets/') || imageUrl.startsWith('lib/assets/')) {
+      return Image.asset(
+        imageUrl,
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          final altPath = imageUrl.startsWith('assets/')
+              ? 'lib/' + imageUrl
+              : imageUrl.replaceFirst('lib/', '');
+          return Image.asset(
+            altPath,
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              if (tmdbUrl.isNotEmpty) {
+                return buildNetwork(tmdbUrl);
+              }
+              return _buildFallbackPoster(title, width: width, height: height);
+            },
+          );
+        },
+      );
+    } else if (imageUrl.startsWith('http')) {
+      return buildNetwork(imageUrl);
+    }
+
+    if (tmdbUrl.isNotEmpty) {
+      return buildNetwork(tmdbUrl);
+    }
+
+    return _buildFallbackPoster(title, width: width, height: height);
   }
 
-  Widget _buildFallbackPoster(String title) {
+  Widget _buildFallbackPoster(String title, {double width = 70, double height = 100}) {
     return Container(
+      width: width,
+      height: height,
       padding: const EdgeInsets.all(4),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -349,6 +387,10 @@ class _MoviesPageState extends State<MoviesPage> {
               itemCount: filteredMovies.length,
               itemBuilder: (context, index) {
                 final movie = filteredMovies[index];
+                final originalIndex = _movies.indexOf(movie);
+                final tmdbUrl = originalIndex >= 0 && originalIndex < _movieData.length
+                    ? _movieData[originalIndex]['tmdb']!
+                    : '';
 
                 return Card(
                   color: const Color(0xFF1E2638),
@@ -381,7 +423,13 @@ class _MoviesPageState extends State<MoviesPage> {
                               width: 70,
                               height: 100,
                               color: const Color(0xFF040714),
-                              child: _buildMovieImage(movie.imageUrl, width: 70, height: 100, title: movie.title),
+                              child: _buildMovieImage(
+                                movie.imageUrl,
+                                width: 70,
+                                height: 100,
+                                title: movie.title,
+                                tmdbUrl: tmdbUrl,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
